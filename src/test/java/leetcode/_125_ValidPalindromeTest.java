@@ -55,6 +55,21 @@ public class _125_ValidPalindromeTest {
     }
 
     @DisplayName("Testing A palindrome")
+    @ParameterizedTest(name = "{0} is palindrome: {1}")
+    @CsvSource(delimiter = '|', textBlock = """
+        A man, a plan, a canal: Panama | true
+        race a car | false
+        21_manam_12 | true
+        """)
+    void isPalindrome_ClaudeTest(String s, boolean expected) {
+        // ARRANGE - ACT
+        boolean actual = sut.isPalindrome_Claude(s);
+
+        // ASSERT
+        assertEquals(expected, actual);
+    }
+
+    @DisplayName("Testing A palindrome")
     @Test
     void testActualPalindrome() {
         // ARRANGE - ACT
